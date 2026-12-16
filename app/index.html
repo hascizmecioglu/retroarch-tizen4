@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=1920, initial-scale=1">
+   <title>RetroArch for Tizen</title>
+   <link rel="stylesheet" href="style.css">
+   <script>
+      /* Installed first so that failures in later scripts (e.g. an old TV
+         browser choking on a core's syntax) are visible on screen. */
+      (function () {
+         function show(msg) {
+            var el = document.getElementById("errors");
+            if (!el) { window.__raEarlyErrors = (window.__raEarlyErrors || []).concat(msg); return; }
+            el.style.display = "block";
+            el.textContent += msg + "\n";
+         }
+         window.raShowError = show;
+         window.addEventListener("error", function (e) {
+            show("Error: " + (e.message || e) + (e.filename ? " (" + e.filename.split("/").pop() + ":" + e.lineno + ")" : ""));
+         });
+         window.addEventListener("unhandledrejection", function (e) {
+            show("Error: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason));
+         });
+      })();
+   </script>
+</head>
+<body>
+   <div id="launcher">
+      <header>
+         <img src="media/canvas.png" alt="" class="logo">
+         <div>
+            <h1>RetroArch</h1>
+            <div id="subtitle" class="muted">Samsung Tizen TV</div>
+         </div>
+         <div id="phone-panel">
+            <div>
+               <div class="phone-title">📱 Send a game from your phone</div>
+               <div class="muted">Scan the QR code with your phone and pick a ROM.<br>Both must be on the same Wi-Fi network.</div>
+               <div class="muted path" id="phone-url"></div>
+            </div>
+            <div id="qr"></div>
+         </div>
+      </header>
+
+      <section id="screen-home" class="screen">
+         <h2>Choose a system</h2>
+         <div id="core-grid" class="grid"></div>
+         <div class="row">
+            <button class="btn small" id="btn-samples">▶ Sample games</button>
+            <button class="btn small" id="btn-help">Remote keys</button>
+            <button class="btn small" id="btn-reset">Reset settings</button>
+         </div>
+      </section>
+
+      <section id="screen-source" class="screen">
+         <h2 id="source-title"></h2>
+         <div class="list" id="source-list"></div>
+      </section>
+
+      <section id="screen-browser" class="screen">
+         <h2 id="browser-title"></h2>
+         <div class="muted path" id="browser-path"></div>
+         <div class="list scroll" id="browser-list"></div>
+      </section>
+
+      <section id="screen-url" class="screen">
+         <h2>Network folder</h2>
+         <p class="muted">Run <code>tools/rom-server.py</code> on the computer or phone that has your ROMs and enter the address it prints. Example: <code>http://192.168.1.20:8000/</code></p>
+         <input type="text" id="url-input" class="focusable" spellcheck="false" autocomplete="off">
+         <div class="row">
+            <button class="btn" id="btn-url-ok">Connect</button>
+         </div>
+      </section>
+
+      <section id="screen-samples" class="screen">
+         <h2>Sample games</h2>
+         <p class="muted">Free homebrew games to try RetroArch right away. Licenses and source code: <code>samples/CREDITS.txt</code></p>
+         <div class="list scroll" id="samples-list"></div>
+      </section>
+
+      <section id="screen-help" class="screen">
+         <h2>Remote keys (in game)</h2>
+         <table class="keys">
+            <tr><td>Arrow keys</td><td>D-Pad</td></tr>
+            <tr><td>OK</td><td>A (confirm in menus)</td></tr>
+            <tr><td>Back</td><td>B (back in menus)</td></tr>
+            <tr><td>Red / 0</td><td>RetroArch menu</td></tr>
+            <tr><td>Green</td><td>Start</td></tr>
+            <tr><td>Yellow</td><td>Select</td></tr>
+            <tr><td>Blue</td><td>X</td></tr>
+            <tr><td>2</td><td>Y</td></tr>
+            <tr><td>1 / 3</td><td>L / R</td></tr>
+            <tr><td>CH + / CH −</td><td>Save / load state</td></tr>
+            <tr><td>Play/Pause</td><td>Pause</td></tr>
+         </table>
+         <p class="muted">USB/Bluetooth gamepads are detected automatically. To leave, choose <b>Quit RetroArch</b> in the menu.</p>
+      </section>
+   </div>
+
+   <canvas id="canvas" tabindex="0"></canvas>
+
+   <div id="loading">
+      <div class="spinner"></div>
+      <div id="loading-text">Loading…</div>
+      <div class="bar"><div id="loading-bar"></div></div>
+   </div>
+
+   <pre id="errors"></pre>
+
+   <script>
+/* Chromium 56: ResizeObserver and BigInt are missing */
+if (!window.ResizeObserver) window.ResizeObserver = function (cb) {
+  var els = [];
+  function fire() { if (els.length) cb(els.map(function (t) { return { target: t, contentRect: { width: t.clientWidth, height: t.clientHeight } }; })); }
+  this.observe = function (t) { if (els.indexOf(t) < 0) els.push(t); setTimeout(fire, 0); };
+  this.unobserve = function (t) { els = els.filter(function (x) { return x !== t; }); };
+  this.disconnect = function () { els = []; };
+  window.addEventListener("resize", fire);
+};
+if (!window.BigInt) window.BigInt = Number;
+</script>
+   <script src="browserfs.min.js"></script>
+   <script src="cores.js"></script>
+   <script src="qrcode.js"></script>
+   <script src="app.js"></script>
+</body>
+</html>

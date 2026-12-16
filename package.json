@@ -1,0 +1,25 @@
+{
+  "name": "retroarch-tizen4",
+  "appName": "RetroArch Tizen4",
+  "version": "0.1.0",
+  "description": "RetroArch NES (asm.js) test build for Tizen 4.0",
+  "packageType": "app",
+  "appPath": "app/index.html",
+  "keys": [
+    "ColorF0Red",
+    "ColorF1Green",
+    "ColorF2Yellow",
+    "ColorF3Blue",
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "ChannelUp",
+    "ChannelDown",
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "author": "Sype0",
+  "license": "GPL-3.0-or-later"
+}
