@@ -430,7 +430,7 @@
       - menu widgets draw extra layers on every frame;
       - rewind / run-ahead run the core several times per frame. */
    var PERF_CFG = [
-      'audio_resampler = "nearest"',
+      'audio_resampler = "nearest"', 'audio_enable = "false"',
       'audio_resampler_quality = "1"',
       'menu_enable_widgets = "false"',
       'rewind_enable = "false"',
